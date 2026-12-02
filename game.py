@@ -189,6 +189,7 @@ class Game:
                             pygame.draw.rect(screen, Colors["LIGHT_GREY"], noButton.getRect())
 
                     elif(waitingForDrawChoice):
+                        # Handle user choice to keep or dicard a card drawn from the deck.
                         print("mouse down while waiting for draw choice")
                         if(yesButton.isOver(mousePos)):
                             waitingForDrawChoice = False
@@ -198,6 +199,7 @@ class Game:
                             msg = _("Pick card to replace.")
 
                         elif noButton.isOver(mousePos):
+                            #Discard the drawn card and pass the turn to the robot.
                             print("clicked no button for draw pile")
                             waitingForDrawChoice = False
                             pygame.draw.rect(screen, Colors["LIGHT_GREY"], yesButton.getRect())
@@ -237,4 +239,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-    
