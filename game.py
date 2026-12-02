@@ -199,7 +199,7 @@ class Game:
                             msg = _("Pick card to replace.")
 
                         elif noButton.isOver(mousePos):
-                            #Discard the drawn card and pass the turn to the robot.
+                            # Discard the drawn card and pass the turn to the robot.
                             print("clicked no button for draw pile")
                             waitingForDrawChoice = False
                             pygame.draw.rect(screen, Colors["LIGHT_GREY"], yesButton.getRect())
