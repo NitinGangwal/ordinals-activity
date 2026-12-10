@@ -80,6 +80,7 @@ class Game:
                 waitingForClick = False
                 waitingForDiscardChoice = False
                 waitingForDrawChoice = False
+        drawChoiceStartTime = 0
                 playerDrew = False
                 robotChoseDiscard = False
 
@@ -182,14 +183,16 @@ class Game:
                             print("clicked no button")
                             waitingForDiscardChoice = False
                             waitingForDrawChoice = True
+                            drawChoiceStartTime = pygame.time.get_ticks()
 
                             drawn = self.deck.draw()
                             msg = _("You drew %i from the deck. Use?") % drawn
                             pygame.draw.rect(screen, Colors["LIGHT_GREY"], yesButton.getRect())
                             pygame.draw.rect(screen, Colors["LIGHT_GREY"], noButton.getRect())
 
-                    elif(waitingForDrawChoice):
-                        # Handle user choice to keep or dicard a card drawn from the deck.
+                    elif (waitingForDrawChoice and
+                          pygame.time.get_ticks() - drawChoiceStartTime >= 500):
+                        # Handle user choice to keep or discard a card drawn from the deck.
                         print("mouse down while waiting for draw choice")
                         if(yesButton.isOver(mousePos)):
                             waitingForDrawChoice = False
@@ -208,7 +211,7 @@ class Game:
                             robotChoseDiscard = False
                             playerDrew = False
                             timeStartedRobotTurn = pygame.time.get_ticks()
-                            
+
 
             # Try to stay at 30 FPS
             self.clock.tick(30)
