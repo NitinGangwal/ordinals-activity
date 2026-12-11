@@ -69,6 +69,7 @@ class Game:
         timeStartedRobotTurn = None
         waitingForDiscardChoice = False
         waitingForDrawChoice = True
+        drawChoiceStartTime = 0
         playerDrew = False
         robotChoseDiscard = False
         while self.running:
@@ -80,7 +81,6 @@ class Game:
                 waitingForClick = False
                 waitingForDiscardChoice = False
                 waitingForDrawChoice = False
-        drawChoiceStartTime = 0
                 playerDrew = False
                 robotChoseDiscard = False
 
